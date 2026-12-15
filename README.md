@@ -39,8 +39,7 @@ Fetch the file AGENT-INSTALL.md from the GitHub repo erlinerd/xcode-builtin-skil
 
 ## 使用前提
 
-- **Xcode MCP**：`translation` 与 `translation-coordinator` 依赖 Xcode 27 自带的 MCP 桥（`xcrun mcpbridge`），配置方法见 [mcp/setup.md](mcp/setup.md)（含工具一览与激活规则）。
-- **ide-intelligence-chat 组**：不依赖 MCP 工具，装上即可用。
+- **10 个官方技能**：8 个专家技能不依赖 MCP；两个翻译技能在执行 String Catalog 翻译时会调用 MCP 提供的工具。MCP 是单独配置的服务，不属于技能安装项。要使用这套翻译流程，安装对应技能并在宿主配置 MCP。详情见 [mcp/setup.md](mcp/setup.md)。
 
 ## 目录结构
 

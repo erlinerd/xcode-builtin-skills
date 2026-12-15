@@ -16,12 +16,14 @@ This installs all 11 skills into your host's skill directory. The three groups a
 - `xcode-integration`: `translation`, `translation-coordinator` (String Catalog translation)
 - `ide-intelligence-chat`: `swiftui-specialist`, `swiftui-whats-new-27`, `app-intents-specialist`, `app-intents-whats-new-27`, `adopt-c-bounds-safety`, `audit-xcode-security-settings`, `building-document-based-swiftui-applications`, `uikit-app-modernization`
 
-## Step 2 — Configure the Xcode MCP
+## Step 2 — Configure Xcode MCP when needed
 
-The two `xcode-integration` skills depend on the MCP bridge bundled with Xcode 27+. Check whether an MCP server with `command: "xcrun"` and `args: ["mcpbridge"]` already exists in this host's MCP configuration.
+Xcode MCP is a separate tool configuration, not part of skill installation. The `translation` and `translation-coordinator` skills call tools provided by `xcrun mcpbridge` while running String Catalog translations. Install the skills independently; configure the MCP server in the host only when you need this translation workflow.
+
+Check whether an MCP server with `command: "xcrun"` and `args: ["mcpbridge"]` already exists in this host's MCP configuration.
 
 - **If it exists**: do nothing.
-- **If it does not**: add it. For Claude Code, either edit `~/.claude.json`:
+- **If it does not**: add it only when the user needs the String Catalog tools. For Claude Code, either edit `~/.claude.json`:
 
 ```json
 {
@@ -43,6 +45,8 @@ claude mcp add xcode --transport stdio xcrun mcpbridge
 ```
 
 After adding it, remind the user to restart the session so the tools load.
+
+If the user does not need String Catalog tools, skip this step.
 
 ## Step 3 — Verify and report
 
